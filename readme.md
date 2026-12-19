@@ -47,4 +47,5 @@ SHOW 0
 ```
 
 ## AI DECLARATION
-AI was used for the C++ side of the porject that is the sketch emulation code(`sketch_emu`) that lets arduino ide sketches compile with g++ and prints drawung commands also with the `build()` function that compiles it. Rest everything was done by me as i have always been interested in pygame and wanted to use it for improving my hardware projects.
+AI was used for the C++ side of the project that is the sketch emulation code(`sketch_emu`) that lets arduino ide sketches compile with g++ and prints drawing commands also with the `build()` function that compiles it and the sample e ink display sketch code. Rest everything was done by me as i have always been interested in pygame and wanted to use it for improving my hardware projects. So mostly my time was spent deciding on the system and the learning using pygame.
+
