@@ -1,0 +1,18 @@
+name: Windows build
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pygame-ce pyinstaller
+      - run: g++ -std=c++17 -I sketch -x c++ sketch/sketch.ino -o sketch_emu.exe -static -pthread
+      - run: python -m PyInstaller --onefile --name Inkider --add-binary "sketch_emu.exe;." emulator.py
+      - run: gh release upload v1.0.0 dist/Inkider.exe --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
