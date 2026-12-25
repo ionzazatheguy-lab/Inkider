@@ -146,11 +146,13 @@ def draw_char(core , size , color):
 
 
 
-sketch_path = sys.argv[1] if len(sys.argv) > 1 else "sketch/sketch.ino"
-
-
-
-exe_path = build(sketch_path)
+if len(sys.argv) > 1:
+    exe_path = build(sys.argv[1])
+elif getattr(sys, "frozen", False):
+    # packaged app: use the sketch that was compiled in advance
+    exe_path = os.path.join(sys._MEIPASS, "sketch_emu.exe" if os.name == "nt" else "sketch_emu")
+else:
+    exe_path = build("sketch/sketch.ino")
 
 proc = subprocess.Popen([exe_path] , stdout = subprocess.PIPE , text = True , bufsize = 1)
 commands = queue.Queue()

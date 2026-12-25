@@ -1,0 +1,5 @@
+sketch_emu*
+.venv/
+build/
+dist/
+*.spec
